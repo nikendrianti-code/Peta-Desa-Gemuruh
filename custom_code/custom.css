@@ -1,1 +1,100 @@
-/* qgis2web custom CSS. Loaded after the generated map styles. */
+/* Panel pencarian dan legenda tambahan. Tidak mengubah tampilan layer peta. */
+#map { position: relative; }
+#map-tools-panel {
+    position: absolute;
+    z-index: 1000;
+    top: 16px;
+    right: 16px;
+    width: 285px;
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    color: #243247;
+    background: rgba(255,255,255,.97);
+    border: 1px solid #dce4ec;
+    border-radius: 13px;
+    box-shadow: 0 5px 22px rgba(31,48,70,.20);
+    font-family: Arial, sans-serif;
+}
+.map-tools-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    color: #fff;
+    background: #176b58;
+    border-radius: 12px 12px 0 0;
+}
+.map-tools-heading strong { display:block; font-size:14px; letter-spacing:.1px; }
+.map-tools-heading small { display:block; margin-top:3px; font-size:11px; opacity:.85; }
+.map-tools-pin { font-size:25px; line-height:1; }
+#map-tools-toggle {
+    margin-left:auto;
+    width:27px;
+    height:27px;
+    border:1px solid rgba(255,255,255,.45);
+    border-radius:7px;
+    color:#fff;
+    background:rgba(255,255,255,.14);
+    font-size:20px;
+    line-height:20px;
+    cursor:pointer;
+}
+#map-tools-content { padding:13px 14px 15px; }
+.map-tools-label {
+    display:block;
+    margin:0 0 6px;
+    color:#435266;
+    font-size:11px;
+    font-weight:700;
+}
+#village-search, #village-select {
+    display:block;
+    width:100%;
+    height:38px;
+    box-sizing:border-box;
+    margin:0 0 12px;
+    padding:0 10px;
+    border:1px solid #d4dde6;
+    border-radius:7px;
+    outline:none;
+    color:#263547;
+    background:#fff;
+    font-size:12px;
+}
+#village-search:focus, #village-select:focus {
+    border-color:#23866e;
+    box-shadow:0 0 0 2px rgba(35,134,110,.12);
+}
+.map-tools-hint {
+    margin:0 0 13px;
+    color:#718096;
+    font-size:10px;
+    line-height:1.45;
+}
+.map-legend { padding-top:11px; border-top:1px solid #e7edf2; }
+.map-legend-title {
+    margin-bottom:9px;
+    color:#25364a;
+    font-size:12px;
+    font-weight:700;
+}
+.map-legend-row {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    min-height:24px;
+    color:#4b596b;
+    font-size:11px;
+}
+.map-legend-row img {
+    display:block;
+    width:21px;
+    height:17px;
+    object-fit:contain;
+}
+@media (max-width: 650px) {
+    #map-tools-panel { top:10px; right:10px; width:min(265px, calc(100% - 20px)); max-height:55%; }
+    .map-tools-heading { padding:10px 12px; }
+    #map-tools-content { padding:11px 12px; }
+}
