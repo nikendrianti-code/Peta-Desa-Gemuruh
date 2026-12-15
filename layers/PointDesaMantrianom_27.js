@@ -1,0 +1,1 @@
+var json_PointDesaMantrianom_27 = {"type":"FeatureCollection","name":"PointDesaMantrianom_27","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[]}

@@ -1,0 +1,1 @@
+var json_PointDesaBandingan_65 = {"type":"FeatureCollection","name":"PointDesaBandingan_65","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[]}

@@ -1,0 +1,1 @@
+var json_PointDesaKebondalem_39 = {"type":"FeatureCollection","name":"PointDesaKebondalem_39","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[]}

@@ -1,0 +1,1 @@
+var json_PointDesaKutayasa_35 = {"type":"FeatureCollection","name":"PointDesaKutayasa_35","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[]}
