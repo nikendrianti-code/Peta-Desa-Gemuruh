@@ -1,100 +1,129 @@
-/* Panel pencarian dan legenda tambahan. Tidak mengubah tampilan layer peta. */
-#map { position: relative; }
+/* Tampilan netral untuk Peta Kecamatan Bawang */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #f4f5f6;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#map {
+    position: relative;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 420px;
+}
 #map-tools-panel {
     position: absolute;
     z-index: 1000;
-    top: 16px;
-    right: 16px;
-    width: 285px;
-    max-height: calc(100% - 32px);
-    overflow-y: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
     box-sizing: border-box;
-    color: #243247;
-    background: rgba(255,255,255,.97);
-    border: 1px solid #dce4ec;
-    border-radius: 13px;
-    box-shadow: 0 5px 22px rgba(31,48,70,.20);
-    font-family: Arial, sans-serif;
+    padding: 15px 24px 17px;
+    color: #252a30;
+    background: rgba(255,255,255,.98);
+    border: 0;
+    border-bottom: 1px solid #e1e4e8;
+    border-radius: 0;
+    box-shadow: 0 2px 12px rgba(25,35,45,.09);
+    font-family: Arial, Helvetica, sans-serif;
 }
 .map-tools-heading {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 13px 14px;
-    color: #fff;
-    background: #176b58;
-    border-radius: 12px 12px 0 0;
+    gap: 12px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0;
+    color: #252a30;
+    background: transparent;
+    border-radius: 0;
 }
-.map-tools-heading strong { display:block; font-size:14px; letter-spacing:.1px; }
-.map-tools-heading small { display:block; margin-top:3px; font-size:11px; opacity:.85; }
-.map-tools-pin { font-size:25px; line-height:1; }
-#map-tools-toggle {
-    margin-left:auto;
-    width:27px;
-    height:27px;
-    border:1px solid rgba(255,255,255,.45);
-    border-radius:7px;
-    color:#fff;
-    background:rgba(255,255,255,.14);
-    font-size:20px;
-    line-height:20px;
-    cursor:pointer;
+.map-tools-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 10px;
+    color: #454d56;
+    background: #eef0f2;
+    font-size: 21px;
 }
-#map-tools-content { padding:13px 14px 15px; }
+.map-tools-heading strong {
+    display: block;
+    color: #252a30;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .1px;
+}
+.map-tools-heading small {
+    display: block;
+    margin-top: 4px;
+    color: #7a828b;
+    font-size: 12px;
+}
+#map-tools-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 1180px;
+    margin: 14px auto 0;
+    padding: 0;
+}
 .map-tools-label {
-    display:block;
-    margin:0 0 6px;
-    color:#435266;
-    font-size:11px;
-    font-weight:700;
+    display: none;
 }
-#village-search, #village-select {
-    display:block;
-    width:100%;
-    height:38px;
-    box-sizing:border-box;
-    margin:0 0 12px;
-    padding:0 10px;
-    border:1px solid #d4dde6;
-    border-radius:7px;
-    outline:none;
-    color:#263547;
-    background:#fff;
-    font-size:12px;
+#village-search {
+    display: block;
+    width: min(440px, 100%);
+    height: 42px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 15px 0 42px;
+    border: 1px solid #d9dde2;
+    border-radius: 8px;
+    outline: none;
+    color: #303840;
+    background: #f8f9fa;
+    font-size: 13px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23778089' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
 }
-#village-search:focus, #village-select:focus {
-    border-color:#23866e;
-    box-shadow:0 0 0 2px rgba(35,134,110,.12);
+#village-search:focus {
+    border-color: #929ba5;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(120,130,140,.12);
 }
-.map-tools-hint {
-    margin:0 0 13px;
-    color:#718096;
-    font-size:10px;
-    line-height:1.45;
+#village-search::placeholder { color: #9aa1a9; }
+#village-status {
+    margin: 0;
+    color: #858d96;
+    font-size: 11px;
 }
-.map-legend { padding-top:11px; border-top:1px solid #e7edf2; }
-.map-legend-title {
-    margin-bottom:9px;
-    color:#25364a;
-    font-size:12px;
-    font-weight:700;
+#map-tools-toggle { display: none; }
+.ol-zoom { top: 145px !important; left: 12px !important; }
+.ol-control > * {
+    background-color: #fff !important;
+    color: #454d56 !important;
+    border-radius: 5px !important;
 }
-.map-legend-row {
-    display:flex;
-    align-items:center;
-    gap:9px;
-    min-height:24px;
-    color:#4b596b;
-    font-size:11px;
-}
-.map-legend-row img {
-    display:block;
-    width:21px;
-    height:17px;
-    object-fit:contain;
+.ol-control {
+    background-color: rgba(255,255,255,.75) !important;
+    padding: 2px !important;
 }
 @media (max-width: 650px) {
-    #map-tools-panel { top:10px; right:10px; width:min(265px, calc(100% - 20px)); max-height:55%; }
-    .map-tools-heading { padding:10px 12px; }
-    #map-tools-content { padding:11px 12px; }
+    #map-tools-panel { padding: 12px 14px 14px; }
+    .map-tools-mark { width: 36px; height: 36px; flex-basis: 36px; }
+    .map-tools-heading strong { font-size: 16px; }
+    .map-tools-heading small { font-size: 11px; }
+    #map-tools-content { margin-top: 11px; }
+    #village-search { width: 100%; height: 40px; }
+    #village-status { display: none; }
+    .ol-zoom { top: 125px !important; }
 }
