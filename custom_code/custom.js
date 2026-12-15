@@ -1,11 +1,10 @@
-/* Fitur tambahan antarmuka Peta Desa Gemuruh.
-   Tidak mengubah sumber data, geometri, style, urutan, atau konfigurasi layer peta. */
+/* Header Kecamatan Bawang dan pencarian desa. Data serta geometri peta tetap asli. */
 (function () {
     'use strict';
 
     var villages = [
         { name: 'Bandingan', layer: lyr_DesaBandingan_63 },
-        { name: 'Bawang', layer: lyr_Watuurip_5 }, // corrected below: Bawang layer assigned explicitly
+        { name: 'Bawang', layer: lyr_DesaBawang_59 },
         { name: 'Binorong', layer: lyr_DesaBinorong_55 },
         { name: 'Blambangan', layer: lyr_DesaBlambangan_49 },
         { name: 'Depok', layer: lyr_DesaDepok_45 },
@@ -24,9 +23,6 @@
         { name: 'Wiramastra', layer: lyr_DesaWiramastra_1 }
     ];
 
-    // Gunakan layer batas desa yang memang sudah ada di proyek.
-    villages.find(function (v) { return v.name === 'Bawang'; }).layer = lyr_DesaBawang_59;
-
     function init() {
         var mapEl = document.getElementById('map');
         if (!mapEl || typeof map === 'undefined') return;
@@ -34,97 +30,62 @@
         var panel = document.createElement('section');
         panel.id = 'map-tools-panel';
         panel.innerHTML =
-            '<div class="map-tools-heading"><span class="map-tools-pin">⌖</span>' +
-              '<div><strong>Jelajahi Peta Desa</strong><small>Kecamatan Gemuruh</small></div>' +
-              '<button type="button" id="map-tools-toggle" aria-label="Tutup panel">−</button>' +
+            '<div class="map-tools-heading">' +
+              '<span class="map-tools-mark" aria-hidden="true">⌖</span>' +
+              '<div><strong>Kecamatan Bawang</strong><small>Peta Wilayah Administrasi dan Informasi Desa</small></div>' +
             '</div>' +
             '<div id="map-tools-content">' +
               '<label class="map-tools-label" for="village-search">Cari desa</label>' +
-              '<input id="village-search" type="search" placeholder="Ketik nama desa..." autocomplete="off">' +
-              '<label class="map-tools-label" for="village-select">Pilih desa</label>' +
-              '<select id="village-select"><option value="">-- Semua wilayah --</option></select>' +
-              '<p class="map-tools-hint" id="village-status">Pilih desa untuk memperbesar tampilan peta.</p>' +
-              '<div class="map-legend">' +
-                '<div class="map-legend-title">Legenda Peta</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/DesaGemuruh_53.png" alt=""> Batas wilayah desa</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/BangunanDesaGemuruh_54.png" alt=""> Bangunan</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/JalanDesa_96.png" alt=""> Jaringan jalan desa</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/Sungai_93.png" alt=""> Sungai</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/TempatIbadah_90_0.png" alt=""> Tempat ibadah</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/point_pendidikan_91_0.png" alt=""> Fasilitas pendidikan</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/point_kesehatan_92_0.png" alt=""> Fasilitas kesehatan</div>' +
-                '<div class="map-legend-row"><img src="styles/legend/Rw_72_0.png" alt=""> Batas RW / RT</div>' +
-              '</div>' +
+              '<input id="village-search" type="search" list="village-options" placeholder="Cari nama desa..." autocomplete="off">' +
+              '<datalist id="village-options"></datalist>' +
+              '<p id="village-status">Ketik nama desa, lalu pilih hasil pencarian.</p>' +
             '</div>';
         mapEl.appendChild(panel);
 
         var search = panel.querySelector('#village-search');
-        var select = panel.querySelector('#village-select');
+        var options = panel.querySelector('#village-options');
         var status = panel.querySelector('#village-status');
-        var content = panel.querySelector('#map-tools-content');
 
         villages.forEach(function (v) {
             var option = document.createElement('option');
-            option.value = v.name;
-            option.textContent = 'Desa ' + v.name;
-            select.appendChild(option);
+            option.value = 'Desa ' + v.name;
+            options.appendChild(option);
         });
 
-        function filterOptions() {
-            var query = search.value.trim().toLocaleLowerCase('id');
-            Array.prototype.forEach.call(select.options, function (option, index) {
-                if (index === 0) return;
-                option.hidden = query && option.textContent.toLocaleLowerCase('id').indexOf(query) === -1;
-            });
-            var match = villages.find(function (v) {
-                return v.name.toLocaleLowerCase('id') === query ||
-                    ('desa ' + v.name).toLocaleLowerCase('id') === query;
-            });
-            if (match) select.value = match.name;
-        }
-
-        function zoomToVillage(name) {
-            if (!name) {
-                status.textContent = 'Menampilkan seluruh wilayah.';
+        function zoomToVillage() {
+            var query = search.value.trim().toLocaleLowerCase('id').replace(/^desa\s+/, '');
+            if (!query) {
+                status.textContent = 'Ketik nama desa untuk mencari wilayah.';
                 return;
             }
-            var village = villages.find(function (v) { return v.name === name; });
-            if (!village || !village.layer || !village.layer.getSource()) return;
-            var extent = village.layer.getSource().getExtent();
+            var village = villages.find(function (v) {
+                return v.name.toLocaleLowerCase('id') === query;
+            });
+            if (!village) {
+                status.textContent = 'Desa tidak ditemukan. Coba nama desa lainnya.';
+                return;
+            }
+            var source = village.layer && village.layer.getSource();
+            if (!source) return;
+            var extent = source.getExtent();
             if (!extent || !isFinite(extent[0]) || extent[0] === Infinity) {
                 status.textContent = 'Batas wilayah desa tidak ditemukan.';
                 return;
             }
             map.getView().fit(extent, {
-                padding: [90, 60, 60, 340],
+                padding: [160, 45, 45, 45],
                 maxZoom: 16,
                 duration: 650
             });
-            status.textContent = 'Menampilkan batas wilayah Desa ' + village.name + '.';
+            status.textContent = 'Menampilkan wilayah Desa ' + village.name + '.';
         }
 
-        search.addEventListener('input', filterOptions);
+        search.addEventListener('change', zoomToVillage);
         search.addEventListener('keydown', function (event) {
             if (event.key === 'Enter') {
-                var firstVisible = Array.prototype.find.call(select.options, function (o, i) {
-                    return i > 0 && !o.hidden;
-                });
-                if (firstVisible) {
-                    select.value = firstVisible.value;
-                    zoomToVillage(select.value);
-                }
+                event.preventDefault();
+                zoomToVillage();
             }
-        });
-        select.addEventListener('change', function () {
-            zoomToVillage(select.value);
-            if (select.value) search.value = 'Desa ' + select.value;
-        });
-
-        panel.querySelector('#map-tools-toggle').addEventListener('click', function () {
-            var closed = content.hidden;
-            content.hidden = !closed;
-            this.textContent = closed ? '−' : '+';
-            this.setAttribute('aria-label', closed ? 'Tutup panel' : 'Buka panel');
         });
     }
 
